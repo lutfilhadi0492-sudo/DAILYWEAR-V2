@@ -5,13 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DAILYWEAR | Curated Japanese Archive & Streetwear</title>
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .gallery-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center; padding:16px; }
+        .gallery-box { background:#fff; padding:16px; border-radius:12px; max-width:480px; width:100%; text-align:center; position:relative; }
+        .gallery-box img { width:100%; max-height:65vh; object-fit:contain; border-radius:8px; background:#f5f5f5; }
+        .gallery-controls { display:flex; justify-content:space-between; align-items:center; margin-top:12px; }
+        .g-btn { background:#111; color:#fff; border:none; padding:8px 16px; border-radius:6px; cursor:pointer; font-weight:600; }
+        .g-close { position:absolute; top:10px; right:12px; background:#eee; border:none; border-radius:50%; width:30px; height:30px; font-weight:bold; cursor:pointer; }
+    </style>
 </head>
 <body>
 
 <div class="promo-bar">
     ✈️ Worldwide Shipping Available &nbsp;|&nbsp;
     <span>1-OF-1 ARCHIVE DROPS</span> &nbsp;|&nbsp;
-    Order Direct via WhatsApp
+    Curated Japanese Designer & Streetwear
 </div>
 
 <header class="header" id="mainHeader">
@@ -20,7 +28,6 @@
         <nav class="nav-links">
             <a href="index.html" class="nav-link active">Home</a>
             <a href="#archive" class="nav-link">Archive</a>
-            <a href="https://wa.me" target="_blank" class="nav-link">WhatsApp</a>
         </nav>
     </div>
 </header>
@@ -33,15 +40,14 @@
             <p class="hero-desc">Handpicked Japanese designer outerwear, runway pieces, and Y2K streetwear. Authentic 1-of-1 items shipped worldwide from Malaysia.</p>
             <div class="hero-btns">
                 <a href="#archive" class="btn btn-primary">Browse Archive</a>
-                <a href="https://wa.me." target="_blank" class="btn btn-outline">Message on WhatsApp</a>
             </div>
         </div>
         <div class="hero-right">
-            <div class="hero-img-wrap">
+            <div class="hero-img-wrap" onclick="openGallery(0)" style="cursor:pointer;">
                 <img src="assets/nhollywood1.png.jpg" alt="N.HOOLYWOOD 16SS MA-1 Blouson">
                 <div class="hero-float-badge">
-                    <span class="hfb-num">100%</span>
-                    <span class="hfb-lbl">Authentic<br>Japanese Archive</span>
+                    <span class="hfb-num">10</span>
+                    <span class="hfb-lbl">Photos<br>Click to View</span>
                 </div>
             </div>
         </div>
@@ -54,68 +60,78 @@
             <div class="bg-text">ARCHIVE</div>
             <span class="section-label">Available Now</span>
             <h2 class="section-title">Featured Pieces</h2>
-            <p class="section-desc">All measurements taken flat. Click Buy to order directly via WhatsApp.</p>
+            <p class="section-desc">Click the jacket photo or button below to view all 10 detailed angles and tags.</p>
         </div>
 
         <div class="product-grid">
-            <!-- Item 1 -->
             <div class="product-card">
-                <div class="product-img-wrap">
+                <div class="product-img-wrap" onclick="openGallery(0)" style="cursor:pointer;">
                     <img src="assets/nhollywood1.png.jpg" alt="N.HOOLYWOOD 16SS MA-1">
-                    <span class="product-badge badge badge-hot">Size M</span>
+                    <span class="product-badge badge badge-hot">Size M • 10 Photos</span>
                 </div>
                 <div class="product-info">
-                    <h4 class="product-name">N.HOOLYWOOD 16SS MA-1 Blouson</h4>
+                    <h4 class="product-name" onclick="openGallery(0)" style="cursor:pointer;">N.HOOLYWOOD 16SS MA-1 Blouson</h4>
                     <p style="font-size:13px; color:#666; margin:4px 0;">Pit 20" • Length 24.5"</p>
                     <div class="product-price">
                         <span class="price-current">RM 835.50</span>
                         <span class="price-old" style="text-decoration:none; color:#555;">($200 USD)</span>
                     </div>
                 </div>
-                <a href="https://wa.me" target="_blank" class="product-quick-add" style="display:block; text-align:center; text-decoration:none;">Buy via WhatsApp</a>
-            </div>
-
-            <!-- Item 2 -->
-            <div class="product-card">
-                <div class="product-img-wrap">
-                    <img src="assets/item2.png" alt="Hysteric Glamour Tee">
-                    <span class="product-badge badge badge-new">Size XL</span>
-                </div>
-                <div class="product-info">
-                    <h4 class="product-name">Hysteric Glamour × CASBA 2018 Tee</h4>
-                    <p style="font-size:13px; color:#666; margin:4px 0;">Pit 21.5" • Length 28"</p>
-                    <div class="product-price">
-                        <span class="price-current">RM 180.00</span>
-                        <span class="price-old" style="text-decoration:none; color:#555;">($45 USD)</span>
-                    </div>
-                </div>
-                <a href="https://wa.me" target="_blank" class="product-quick-add" style="display:block; text-align:center; text-decoration:none;">Buy via WhatsApp</a>
-            </div>
-
-            <!-- Item 3 -->
-            <div class="product-card">
-                <div class="product-img-wrap">
-                    <img src="assets/item3.png" alt="RNA SLANG Denim">
-                    <span class="product-badge badge badge-sale">Size S</span>
-                </div>
-                <div class="product-info">
-                    <h4 class="product-name">RNA SLANG Y2K Cowhide Denim</h4>
-                    <p style="font-size:13px; color:#666; margin:4px 0;">Waist 29" • Outseam 39"</p>
-                    <div class="product-price">
-                        <span class="price-current">RM 110.00</span>
-                        <span class="price-old" style="text-decoration:none; color:#555;">($30 USD)</span>
-                    </div>
-                </div>
-                <a href="https://wa.me" target="_blank" class="product-quick-add" style="display:block; text-align:center; text-decoration:none;">Buy via WhatsApp</a>
+                <button onclick="openGallery(0)" class="product-quick-add" style="width:100%; border:none; cursor:pointer;">View All 10 Photos</button>
             </div>
         </div>
     </div>
 </section>
 
+<div id="galleryModal" class="gallery-modal" onclick="if(event.target===this)closeGallery()">
+    <div class="gallery-box">
+        <button class="g-close" onclick="closeGallery()">✕</button>
+        <img id="gImg" src="" alt="Product Detail">
+        <div class="gallery-controls">
+            <button class="g-btn" onclick="stepPhoto(-1)">← Prev</button>
+            <span id="gCount" style="font-weight:700; font-size:14px;">1 / 10</span>
+            <button class="g-btn" onclick="stepPhoto(1)">Next →</button>
+        </div>
+    </div>
+</div>
+
 <footer style="background:#111; color:#fff; text-align:center; padding:32px 16px; margin-top:40px;">
     <p style="font-weight:700; letter-spacing:1px; margin-bottom:8px;">DAILYWEAR</p>
     <p style="font-size:13px; color:#999;">Curated Archive & Vintage Streetwear • Malaysia & Worldwide Shipping</p>
 </footer>
+
+<script>
+const nhollywoodPhotos = [
+    "assets/nhollywood1.png.jpg",
+    "assets/nhollywood2.png.jpg",
+    "assets/nhollywood3.png.jpg",
+    "assets/nhollywood4.png.jpg",
+    "assets/nhollywood5.png.jpg",
+    "assets/nhollywood6.png.jpg",
+    "assets/nhollywood7.png.jpg",
+    "assets/nhollywood8.png.jpg",
+    "assets/nhollywood9.png.jpg",
+    "assets/nhollywood10.png"
+];
+let currentIdx = 0;
+
+function openGallery(idx) {
+    currentIdx = idx;
+    updateGallery();
+    document.getElementById("galleryModal").style.display = "flex";
+}
+function closeGallery() {
+    document.getElementById("galleryModal").style.display = "none";
+}
+function stepPhoto(dir) {
+    currentIdx = (currentIdx + dir + nhollywoodPhotos.length) % nhollywoodPhotos.length;
+    updateGallery();
+}
+function updateGallery() {
+    document.getElementById("gImg").src = nhollywoodPhotos[currentIdx];
+    document.getElementById("gCount").innerText = (currentIdx + 1) + " / " + nhollywoodPhotos.length;
+}
+</script>
 
 </body>
 </html>
